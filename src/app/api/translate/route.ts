@@ -27,6 +27,15 @@ Return ONLY a valid JSON object with no markdown formatting, no code fences:
 }`;
 
 export async function POST(request: Request) {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) {
+    console.error("ANTHROPIC_API_KEY is not set");
+    return NextResponse.json(
+      { error: "Service configuration error. Please contact support." },
+      { status: 500 }
+    );
+  }
+
   try {
     const body = await request.json();
     const { industry, activityType, activity, projectValue, timelineImpact } =
@@ -45,7 +54,7 @@ Activity description: ${activity}
 Project/asset value (if provided): ${projectValue || "Not provided"}
 Timeline impact (if provided): ${timelineImpact || "Not provided"}`;
 
-    const client = new Anthropic();
+    const client = new Anthropic({ apiKey });
 
     const message = await client.messages.create({
       model: "claude-haiku-4-5-20251001",
@@ -62,7 +71,13 @@ Timeline impact (if provided): ${timelineImpact || "Not provided"}`;
       );
     }
 
-    const parsed = JSON.parse(content.text);
+    // Strip markdown code fences if the model wraps the JSON
+    let text = content.text.trim();
+    if (text.startsWith("```")) {
+      text = text.replace(/^```(?:json)?\s*\n?/, "").replace(/\n?```\s*$/, "");
+    }
+
+    const parsed = JSON.parse(text);
 
     return NextResponse.json(parsed);
   } catch (error) {
