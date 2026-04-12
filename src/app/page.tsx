@@ -58,7 +58,7 @@ function Header() {
   return (
     <header className="bg-navy text-white py-4 px-6">
       <div className="max-w-3xl mx-auto flex items-center justify-between">
-        <div className="text-sm font-medium tracking-wide opacity-90">
+        <div className="text-sm font-medium font-heading tracking-wide opacity-90">
           Transformation Partners
         </div>
         <div className="text-xs opacity-60">
@@ -79,23 +79,23 @@ function Footer() {
 
 function LandingScreen({ onStart }: { onStart: () => void }) {
   return (
-    <div className="flex-1 flex items-center justify-center px-6 py-16">
+    <div className="flex-1 flex items-center justify-center px-6 py-16 bg-light-blue">
       <div className="max-w-2xl text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-navy leading-tight mb-6">
+        <h1 className="font-heading text-3xl md:text-4xl font-bold text-navy leading-tight mb-6">
           Turn Any Corporate Affairs Activity Into a Sentence Your CFO Would
           Actually Read.
         </h1>
-        <p className="text-lg text-navy-light/80 mb-10 max-w-xl mx-auto leading-relaxed">
+        <p className="text-lg text-dark-text/70 mb-10 max-w-xl mx-auto leading-relaxed">
           Most CA leaders describe what they do. The CFO wants to know what the
           business receives. This tool makes the translation in 30 seconds.
         </p>
         <button
           onClick={onStart}
-          className="bg-navy text-white px-8 py-4 text-lg font-medium rounded-lg hover:bg-navy-light transition-colors cursor-pointer"
+          className="bg-tp-orange text-white px-8 py-4 text-lg font-medium rounded-lg hover:bg-tp-orange-hover transition-colors cursor-pointer"
         >
           Translate an Activity
         </button>
-        <p className="mt-8 text-sm text-navy-lighter/60 max-w-md mx-auto">
+        <p className="mt-8 text-sm text-navy-lighter/70 max-w-md mx-auto">
           Built by a former BCG Principal who spent a decade watching brilliant
           CA leaders fail to get funded — because they described their work in
           the wrong language.
@@ -156,10 +156,10 @@ function InputScreen({
   return (
     <div className="flex-1 px-6 py-12">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl font-bold text-navy mb-2">
+        <h2 className="font-heading text-2xl font-bold text-navy mb-2">
           Describe one activity.
         </h2>
-        <p className="text-navy-light/70 mb-8">
+        <p className="text-dark-text/60 mb-8">
           Pick something your function did recently that you&apos;re proud of
           but struggle to quantify.
         </p>
@@ -177,7 +177,7 @@ function InputScreen({
                 className={`text-left px-4 py-3 rounded-lg border text-sm transition-colors cursor-pointer ${
                   industry === ind
                     ? "border-navy bg-navy text-white"
-                    : "border-gray-200 hover:border-navy/30 text-navy-light"
+                    : "border-gray-200 hover:border-navy/30 text-dark-text/70"
                 }`}
               >
                 {ind}
@@ -188,7 +188,7 @@ function InputScreen({
               className={`text-left px-4 py-3 rounded-lg border text-sm transition-colors cursor-pointer ${
                 industry === "Other"
                   ? "border-navy bg-navy text-white"
-                  : "border-gray-200 hover:border-navy/30 text-navy-light"
+                  : "border-gray-200 hover:border-navy/30 text-dark-text/70"
               }`}
             >
               Other
@@ -227,7 +227,7 @@ function InputScreen({
                   {type.label}
                 </div>
                 <div
-                  className={`text-xs mt-0.5 ${activityType === type.value ? "text-white/70" : "text-navy-lighter/50"}`}
+                  className={`text-xs mt-0.5 ${activityType === type.value ? "text-white/70" : "text-dark-text/40"}`}
                 >
                   {type.detail}
                 </div>
@@ -254,14 +254,14 @@ function InputScreen({
         <div className="mb-8">
           <button
             onClick={() => setShowContext(!showContext)}
-            className="text-sm text-navy-lighter/60 hover:text-navy transition-colors cursor-pointer"
+            className="text-sm text-tp-orange hover:text-tp-orange-hover transition-colors cursor-pointer"
           >
             {showContext ? "- Hide" : "+ Add"} context (improves the output)
           </button>
           {showContext && (
-            <div className="mt-3 space-y-3 pl-4 border-l-2 border-gray-100">
+            <div className="mt-3 space-y-3 pl-4 border-l-2 border-tp-yellow/40">
               <div>
-                <label className="block text-xs text-navy-lighter/60 mb-1">
+                <label className="block text-xs text-dark-text/50 mb-1">
                   Approximate $ value of the project or asset involved
                 </label>
                 <input
@@ -273,7 +273,7 @@ function InputScreen({
                 />
               </div>
               <div>
-                <label className="block text-xs text-navy-lighter/60 mb-1">
+                <label className="block text-xs text-dark-text/50 mb-1">
                   Approximate timeline impact if this work hadn&apos;t been done
                 </label>
                 <input
@@ -297,7 +297,7 @@ function InputScreen({
           disabled={!isValid || loading}
           className={`w-full py-4 rounded-lg text-lg font-medium transition-colors cursor-pointer ${
             isValid && !loading
-              ? "bg-navy text-white hover:bg-navy-light"
+              ? "bg-tp-orange text-white hover:bg-tp-orange-hover"
               : "bg-gray-200 text-gray-400 cursor-not-allowed"
           }`}
         >
@@ -326,13 +326,13 @@ function ResultScreen({
   return (
     <div className="flex-1 px-6 py-12">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl font-bold text-navy mb-8">
+        <h2 className="font-heading text-2xl font-bold text-navy mb-8">
           Your Revenue Sentence
         </h2>
 
         {/* The translated sentence */}
-        <div className="bg-cream border border-cream-dark rounded-xl p-6 md:p-8 mb-8">
-          <p className="text-lg md:text-xl leading-relaxed text-navy font-medium">
+        <div className="bg-light-blue border border-navy/10 rounded-xl p-6 md:p-8 mb-8">
+          <p className="font-heading text-lg md:text-xl leading-relaxed text-navy font-medium italic">
             &ldquo;{result.revenue_sentence}&rdquo;
           </p>
         </div>
@@ -344,7 +344,7 @@ function ResultScreen({
               key={bucket}
               className={`px-3 py-1.5 rounded-full text-xs font-medium ${
                 result.value_bucket === bucket
-                  ? "bg-navy text-white"
+                  ? "bg-tp-orange text-white"
                   : "bg-gray-100 text-gray-400"
               }`}
             >
@@ -356,13 +356,13 @@ function ResultScreen({
         {/* Comparison table */}
         <div className="border border-gray-200 rounded-lg overflow-hidden mb-8">
           <div className="grid grid-cols-2">
-            <div className="bg-gray-50 px-4 py-3 text-xs font-medium text-navy-lighter/60 uppercase tracking-wide">
+            <div className="bg-light-blue px-4 py-3 text-xs font-medium text-navy/60 uppercase tracking-wide">
               You said
             </div>
-            <div className="bg-gray-50 px-4 py-3 text-xs font-medium text-navy-lighter/60 uppercase tracking-wide">
+            <div className="bg-light-blue px-4 py-3 text-xs font-medium text-navy/60 uppercase tracking-wide">
               The CFO hears
             </div>
-            <div className="px-4 py-4 text-sm text-navy-light/70 border-t border-gray-100">
+            <div className="px-4 py-4 text-sm text-dark-text/60 border-t border-gray-100">
               &ldquo;{result.you_said}&rdquo;
             </div>
             <div className="px-4 py-4 text-sm text-navy font-medium border-t border-gray-100">
@@ -372,9 +372,9 @@ function ResultScreen({
         </div>
 
         {/* Confidence note */}
-        <div className="bg-gray-50 rounded-lg px-4 py-3 mb-8">
-          <p className="text-xs text-navy-lighter/60">
-            <span className="font-medium text-navy-lighter/80">
+        <div className="bg-tp-yellow/10 border border-tp-yellow/20 rounded-lg px-4 py-3 mb-8">
+          <p className="text-xs text-dark-text/60">
+            <span className="font-medium text-dark-text/80">
               To make this Board-ready:
             </span>{" "}
             {result.confidence_note}
@@ -382,7 +382,7 @@ function ResultScreen({
         </div>
 
         {/* Credibility line */}
-        <p className="text-xs text-navy-lighter/40 mb-10">
+        <p className="text-xs text-dark-text/40 mb-10">
           A Head of Corporate Affairs at an ASX-listed resources company told
           us: &ldquo;I&apos;ve reduced the cost of a negotiation by half a
           million dollars, and no one knows about it.&rdquo; This tool fixes
@@ -393,7 +393,7 @@ function ResultScreen({
         <div className="flex flex-col sm:flex-row gap-3">
           <button
             onClick={onContinue}
-            className="flex-1 bg-navy text-white py-3 px-6 rounded-lg font-medium hover:bg-navy-light transition-colors cursor-pointer text-center"
+            className="flex-1 bg-tp-orange text-white py-3 px-6 rounded-lg font-medium hover:bg-tp-orange-hover transition-colors cursor-pointer text-center"
           >
             What next?
           </button>
@@ -446,17 +446,17 @@ function BridgeScreen({
   return (
     <div className="flex-1 px-6 py-12">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl font-bold text-navy mb-4">
+        <h2 className="font-heading text-2xl font-bold text-navy mb-4">
           That&apos;s one activity. Your function does dozens.
         </h2>
 
-        <p className="text-navy-light/80 leading-relaxed mb-4">
+        <p className="text-dark-text/70 leading-relaxed mb-4">
           If translating one sentence changed how you think about your work,
           imagine what happens when you translate your entire function into
           language the Board can fund, protect, and promote.
         </p>
 
-        <p className="text-navy-light/80 leading-relaxed mb-10">
+        <p className="text-dark-text/70 leading-relaxed mb-10">
           That&apos;s what the Eliminate-Automate-Elevate Sprint does in 12
           weeks. It starts with a 45-minute diagnostic where we map every
           activity your function performs and translate the ones that matter into
@@ -466,7 +466,7 @@ function BridgeScreen({
         {/* Primary CTA */}
         <a
           href="mailto:richard@transformationpartners.com.au?subject=Revenue%20Sentence%20%E2%80%94%2045-Minute%20Diagnostic&body=Hi%20Richard%2C%0A%0AI%20used%20the%20Revenue%20Sentence%20tool%20and%20I%E2%80%99d%20like%20to%20explore%20a%2045-minute%20diagnostic%20for%20my%20function.%0A%0A"
-          className="block w-full bg-navy text-white py-4 px-6 rounded-lg font-medium hover:bg-navy-light transition-colors text-center mb-3"
+          className="block w-full bg-tp-orange text-white py-4 px-6 rounded-lg font-medium hover:bg-tp-orange-hover transition-colors text-center mb-3"
         >
           Book a 45-Minute Diagnostic
         </a>
@@ -481,16 +481,16 @@ function BridgeScreen({
 
         {/* Email capture */}
         <div className="border-t border-gray-200 pt-8">
-          <h3 className="text-lg font-semibold text-navy mb-2">
+          <h3 className="font-heading text-lg font-semibold text-navy mb-2">
             Want 5 more revenue sentences?
           </h3>
-          <p className="text-sm text-navy-light/70 mb-4">
+          <p className="text-sm text-dark-text/60 mb-4">
             Pre-written translations for the five most common CA activities in
             mining and energy. Drop your email.
           </p>
 
           {emailSent ? (
-            <div className="bg-cream border border-cream-dark rounded-lg px-4 py-3">
+            <div className="bg-light-blue border border-navy/10 rounded-lg px-4 py-3">
               <p className="text-sm text-navy font-medium">
                 Sent. Check your inbox.
               </p>
@@ -508,7 +508,7 @@ function BridgeScreen({
               <button
                 onClick={handleEmailSubmit}
                 disabled={submitting}
-                className="bg-navy text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-navy-light transition-colors cursor-pointer whitespace-nowrap"
+                className="bg-tp-orange text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-tp-orange-hover transition-colors cursor-pointer whitespace-nowrap"
               >
                 {submitting ? "Sending..." : "Send them to me"}
               </button>

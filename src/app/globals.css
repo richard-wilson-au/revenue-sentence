@@ -2,34 +2,37 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1a1a2e;
-  --navy: #1a1a2e;
-  --navy-light: #2d2d4a;
-  --navy-lighter: #3d3d5c;
-  --gold: #c9a84c;
-  --gold-light: #e8d590;
-  --cream: #f8f6f0;
-  --cream-dark: #ede9df;
+  --foreground: #2D3748;
+  /* Transformation Partners brand palette */
+  --tp-navy: #556C8E;
+  --tp-navy-light: #6d84a6;
+  --tp-navy-lighter: #8a9dba;
+  --tp-light-blue: #E4EAF1;
+  --tp-yellow: #FEB739;
+  --tp-orange: #F96121;
+  --tp-orange-hover: #e0571d;
+  --tp-dark-text: #2D3748;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: var(--navy);
-  --color-navy-light: var(--navy-light);
-  --color-navy-lighter: var(--navy-lighter);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-cream: var(--cream);
-  --color-cream-dark: var(--cream-dark);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--tp-navy);
+  --color-navy-light: var(--tp-navy-light);
+  --color-navy-lighter: var(--tp-navy-lighter);
+  --color-light-blue: var(--tp-light-blue);
+  --color-tp-yellow: var(--tp-yellow);
+  --color-tp-orange: var(--tp-orange);
+  --color-tp-orange-hover: var(--tp-orange-hover);
+  --color-dark-text: var(--tp-dark-text);
+  --font-heading: var(--font-libre-baskerville);
+  --font-sans: 'Helvetica', 'Arial', sans-serif;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  color: var(--tp-dark-text);
+  font-family: 'Helvetica', 'Arial', sans-serif;
 }
 
 @keyframes pulse-subtle {
